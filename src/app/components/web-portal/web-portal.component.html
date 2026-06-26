@@ -1,0 +1,100 @@
+<div class="web-portal-container">
+  <div class="header-info">
+    <div class="db-status" [ngClass]="{'offline': !isConnected}">
+      <ion-icon name="server-outline"></ion-icon>
+      <span>{{ isConnected ? 'API conectada' : 'API desconectada' }}</span>
+    </div>
+    <div class="db-details">
+      Local Storage | TOTP 6 dígitos | Ventana 30s
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="registration-card">
+      <div class="card-header">
+        <div class="icon-box">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+        </div>
+        <div class="title-box">
+          <span class="subtitle">Portal Web</span>
+          <h2>Alta de autenticador</h2>
+        </div>
+      </div>
+
+      <div class="form-container">
+        <div class="input-group">
+          <label>Servicio</label>
+          <input type="text" [(ngModel)]="serviceName" placeholder="Servicio Demo" />
+        </div>
+        
+        <div class="input-group">
+          <label>Cuenta</label>
+          <input type="email" [(ngModel)]="accountName" placeholder="usuario@empresa.com" />
+        </div>
+
+        <button class="btn-primary" (click)="generateQR()">
+          <ion-icon name="qr-code-outline"></ion-icon>
+          GENERAR QR
+        </button>
+      </div>
+    </div>
+
+    <div class="qr-card">
+      <ng-container *ngIf="!currentRegistration">
+        <div class="empty-qr">
+          <ion-icon name="qr-code-outline" class="placeholder-icon"></ion-icon>
+          <h3>QR listo al crear el alta</h3>
+          <p>La app movil puede escanearlo y generar codigos TOTP localmente.</p>
+        </div>
+      </ng-container>
+
+      <ng-container *ngIf="currentRegistration">
+        <div class="active-qr">
+          <div class="qr-header">
+            <span class="subtitle">Escaneo</span>
+            <h3>{{currentRegistration.service}}</h3>
+            <p>{{currentRegistration.account}}</p>
+          </div>
+          
+          <div class="qr-wrapper">
+            <qrcode [qrdata]="qrCodeUrl" [width]="200" [errorCorrectionLevel]="'M'"></qrcode>
+          </div>
+
+          <div class="verification-box">
+            <div class="input-code-wrapper" [class.error]="verificationError">
+              <label [class.error-text]="verificationError">Codigo</label>
+              <input type="text" [(ngModel)]="verificationCode" placeholder="000000" maxlength="6" />
+            </div>
+            <button class="btn-verify" (click)="verifyCode()">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              Validar
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="recent-registrations">
+    <div class="list-header">
+      <span class="subtitle">Registros</span>
+      <h2>Altas recientes</h2>
+    </div>
+    
+    <div class="list-container">
+      <div class="list-item" *ngFor="let reg of registrations">
+        <div class="item-info">
+          <h4>{{reg.service}}</h4>
+          <p>{{reg.account}}</p>
+          <span class="date">{{reg.createdAt | date:'short'}}</span>
+        </div>
+        <div class="item-actions">
+          <span class="status-badge" [ngClass]="reg.status.toLowerCase()">{{reg.status}}</span>
+          <button style="background: #fee2e2; color: #dc2626; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold;" (click)="deleteRecord(reg.id)" title="Eliminar registro">
+            🗑️ Eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,11 +1,23 @@
 import { Component } from '@angular/core';
-import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { CommonModule } from '@angular/common';
+import { IonicModule } from '@ionic/angular';
+import { WebPortalComponent } from './components/web-portal/web-portal.component';
+import { MobileAppComponent } from './components/mobile-app/mobile-app.component';
+import { Capacitor } from '@capacitor/core';
 
 @Component({
   selector: 'app-root',
-  templateUrl: 'app.component.html',
-  imports: [IonApp, IonRouterOutlet],
+  standalone: true,
+  imports: [CommonModule, IonicModule, WebPortalComponent, MobileAppComponent],
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  constructor() {}
+  title = 'Authenticator';
+  isNative = Capacitor.isNativePlatform();
+  currentView: 'WEB' | 'MOVIL' = this.isNative ? 'MOVIL' : 'WEB';
+
+  toggleView() {
+    this.currentView = this.currentView === 'WEB' ? 'MOVIL' : 'WEB';
+  }
 }

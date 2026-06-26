@@ -1,3 +1,26 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <div class="top-nav" *ngIf="!isNative">
+    <div class="brand">
+      <h1>Authenticator</h1>
+    </div>
+    <div class="view-toggle">
+      <button 
+        [class.active]="currentView === 'WEB'" 
+        (click)="currentView = 'WEB'">
+        <ion-icon name="desktop-outline"></ion-icon> WEB
+      </button>
+      <button 
+        [class.active]="currentView === 'MOVIL'" 
+        (click)="currentView = 'MOVIL'">
+        <ion-icon name="phone-portrait-outline"></ion-icon> MÓVIL
+      </button>
+    </div>
+  </div>
+
+  <div class="main-workspace" [class.is-native]="isNative">
+    <app-web-portal *ngIf="currentView === 'WEB'"></app-web-portal>
+    <div class="mobile-wrapper" *ngIf="currentView === 'MOVIL'">
+      <app-mobile-app></app-mobile-app>
+    </div>
+  </div>
 </ion-app>
