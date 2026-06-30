@@ -15,11 +15,9 @@ export interface AuthenticatorConfig {
   providedIn: 'root'
 })
 export class DatabaseService {
-  private readonly API_URL = (window as any).Capacitor?.isNative
-    ? 'http://192.168.120.178:3000/api/authenticators'
-    : 'http://localhost:3000/api/authenticators';
+  private readonly API_URL = 'https://api-backend-victor.onrender.com/api/authenticators';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getAll(): Observable<AuthenticatorConfig[]> {
     return this.http.get<AuthenticatorConfig[]>(this.API_URL);
@@ -39,7 +37,7 @@ export class DatabaseService {
 
   // App PIN logic (Kept in LocalStorage as PIN shouldn't leave the device)
   private readonly PIN_KEY = 'app_pin';
-  
+
   hasPin(): boolean {
     return !!localStorage.getItem(this.PIN_KEY);
   }
